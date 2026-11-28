@@ -1,4 +1,5 @@
 
+ 
  // ===== Panel del administrador: cuentas, registro, historial general y totales ==
 
  //Creamos un panel de administración para que el administrador pueda gestionar las cuentas, ver el historial general y los totales del banco.
@@ -343,6 +344,9 @@ function salirModoEdicion(): void {
   // Deja vacío el campo que guarda el ID de la cuenta que se está editando.
   obtenerEntrada("cuenta-editando").value = "";
 
+  // Muestra la indicación para establecer una contraseña al crear una cuenta.
+  obtenerEntrada("cuenta-contrasena").placeholder = "Mínimo 6 caracteres";
+
   // Permite escribir el saldo inicial de una cuenta nueva.
   obtenerEntrada("cuenta-saldo").disabled = false;
 
@@ -354,7 +358,7 @@ function salirModoEdicion(): void {
 }
 
 // Carga los datos de una cuenta en el formulario para MODIFICARLA.
-// Solo se pueden cambiar titular y PIN; el saldo y el estado se muestran bloqueados.
+// Se pueden cambiar titular, usuario y contraseña; el saldo y el estado se muestran bloqueados.
 function entrarModoEdicion(cuenta: Cuenta): void {
   // Guarda el ID de la cuenta que se va a modificar.
   obtenerEntrada("cuenta-editando").value = String(cuenta.id);
@@ -362,11 +366,14 @@ function entrarModoEdicion(cuenta: Cuenta): void {
   // Coloca el nombre actual del titular en el formulario.
   obtenerEntrada("cuenta-titular").value = cuenta.titular;
 
-  // Deja vacío el campo del PIN para que se pueda escribir uno nuevo si es necesario.
-  obtenerEntrada("cuenta-pin").value = "";
+  // Coloca el nombre de usuario actual en el formulario.
+  obtenerEntrada("cuenta-usuario").value = cuenta.usuario;
 
-  // Explica que si el campo queda vacío, se conservará el PIN actual.
-  obtenerEntrada("cuenta-pin").placeholder = "Vacío = conservar el PIN actual";
+  // Deja vacía la contraseña para que solo se cambie si se escribe una nueva.
+  obtenerEntrada("cuenta-contrasena").value = "";
+
+  // Explica que una contraseña vacía conserva la actual.
+  obtenerEntrada("cuenta-contrasena").placeholder = "Vacío = conservar la contraseña actual";
 
   // Muestra el saldo actual de la cuenta con dos decimales.
   obtenerEntrada("cuenta-saldo").value = cuenta.saldo.toFixed(2);
@@ -453,8 +460,9 @@ function alEnviarFormularioCuenta(evento: Event): void {
   // Obtiene el nombre del titular escrito en el formulario.
   const titular = obtenerEntrada("cuenta-titular").value;
 
-  // Obtiene el PIN escrito en el formulario.
-  const pin = obtenerEntrada("cuenta-pin").value;
+  // Obtiene el usuario y la contraseña escritos en el formulario.
+  const usuario = obtenerEntrada("cuenta-usuario").value;
+  const contrasena = obtenerEntrada("cuenta-contrasena").value;
 
   // Declara una variable donde se guardará el resultado de la operación.
   let resultado: ResultadoOperacion;
@@ -473,11 +481,11 @@ function alEnviarFormularioCuenta(evento: Event): void {
       estado = "inactiva";
     }
 
-    // Registra la cuenta nueva con el titular, PIN, saldo y estado indicados.
-    resultado = registrarCuenta(titular, pin, saldoInicial, estado);
+    // Registra la cuenta nueva con titular, usuario, contraseña, saldo y estado.
+    resultado = registrarCuenta(titular, usuario, contrasena, saldoInicial, estado);
   } else {
-    // Modifica la cuenta existente utilizando su ID, titular y PIN.
-    resultado = modificarCuenta(Number(idEnEdicion), titular, pin);
+    // Modifica el titular y las credenciales de la cuenta seleccionada.
+    resultado = modificarCuenta(Number(idEnEdicion), titular, usuario, contrasena);
   }
 
   // Muestra el mensaje que devuelve el registro o la modificación.

@@ -21,7 +21,8 @@ export type Rol = "cliente" | "administrador";
 export interface Cuenta {
   id: number;            // Identificador numérico único de la cuenta
   titular: string;       // Nombre completo del propietario de la cuenta
-  pin: string;           // PIN ficticio de 4 dígitos (texto, para no perder ceros a la izquierda)
+  usuario: string;      // Nombre de usuario único para iniciar sesión
+  contrasena: string;   // Contraseña ficticia de acceso
   estado: EstadoCuenta;  // Indica si la cuenta puede operar ("activa") o está bloqueada ("inactiva")
   saldo: number;         // Dinero disponible actualmente en la cuenta
 }

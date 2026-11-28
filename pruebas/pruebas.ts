@@ -66,9 +66,9 @@ function mostrar(resultado: ResultadoOperacion): void { // Recibe el resultado d
 
 // Cuentas ficticias propias de las pruebas
 const cuentasPrueba: Cuenta[] = [ // Crea una lista de cuentas que se utilizarán solamente para realizar las pruebas.
-  { id: 1, titular: "Ana Prueba",   pin: "1234", estado: "activa",   saldo: 1000 }, // Primera cuenta de prueba, activa y con saldo de 1000.
-  { id: 2, titular: "Luis Prueba",  pin: "4321", estado: "activa",   saldo: 50 }, // Segunda cuenta de prueba, activa y con saldo de 50.
-  { id: 3, titular: "Marta Prueba", pin: "1111", estado: "inactiva", saldo: 500 }, // Tercera cuenta de prueba, inactiva y con saldo de 500.
+  { id: 1, titular: "Ana Prueba", usuario: "ana.prueba", contrasena: "clave123", estado: "activa", saldo: 1000 }, // Primera cuenta de prueba, activa y con saldo de 1000.
+  { id: 2, titular: "Luis Prueba", usuario: "luis.prueba", contrasena: "clave456", estado: "activa", saldo: 50 }, // Segunda cuenta de prueba, activa y con saldo de 50.
+  { id: 3, titular: "Marta Prueba", usuario: "marta.prueba", contrasena: "clave789", estado: "inactiva", saldo: 500 }, // Tercera cuenta de prueba, inactiva y con saldo de 500.
 ];
 
 // Cada grupo de pruebas empieza con datos limpios y sin sesión
@@ -84,40 +84,40 @@ function saldoDe(id: number): number { // Recibe el ID de la cuenta cuyo saldo s
 
 // ---------------------------------------------------------------
 // PRUEBA 1: comprueba que un cliente pueda ingresar con sus datos correctos.
-titulo("1. Acceso correcto con ID y PIN"); // Muestra el título de la primera prueba.
+titulo("1. Acceso correcto con usuario y contraseña"); // Muestra el título de la primera prueba.
 empezarDeCero(); // Reinicia las cuentas y deja el sistema sin sesiones abiertas.
-let r = iniciarSesionCliente(1, "1234"); // Intenta iniciar sesión con el ID 1 y su PIN correcto.
+let r = iniciarSesionCliente("ana.prueba", "clave123"); // Intenta iniciar sesión con usuario y contraseña correctos.
 mostrar(r); // Muestra el mensaje que devuelve el sistema.
 comprobar("el acceso es aceptado", r.exito); // Comprueba que el inicio de sesión haya sido exitoso.
 comprobar("la sesión queda como cliente de la cuenta 1", sesion.rol === "cliente" && sesion.cuentaId === 1); // Verifica que la sesión corresponda a un cliente de la cuenta 1.
 
 // ---------------------------------------------------------------
 // PRUEBA 2: comprueba que el sistema rechace datos de acceso incorrectos.
-titulo("2. Acceso rechazado por datos incorrectos"); // Muestra el título de la segunda prueba.
+titulo("2. Acceso rechazado por credenciales incorrectas"); // Muestra el título de la segunda prueba.
 empezarDeCero(); // Reinicia los datos antes de comenzar.
-r = iniciarSesionCliente(1, "9999"); mostrar(r); // Intenta ingresar con un PIN incorrecto y muestra el resultado.
-comprobar("PIN incorrecto: rechazado", !r.exito); // Comprueba que el sistema rechace el PIN incorrecto.
-r = iniciarSesionCliente(99, "1234"); mostrar(r); // Intenta ingresar con un ID que no existe.
-comprobar("ID inexistente: rechazado", !r.exito); // Verifica que no se permita ingresar con una cuenta inexistente.
-r = iniciarSesionCliente(NaN, ""); mostrar(r); // Intenta ingresar dejando los campos sin datos válidos.
-comprobar("campos vacíos: rechazado", !r.exito); // Comprueba que los campos vacíos sean rechazados.
+r = iniciarSesionCliente("ana.prueba", "incorrecta"); mostrar(r); // Intenta ingresar con una contraseña incorrecta y muestra el resultado.
+comprobar("Contraseña incorrecta: rechazada", !r.exito); // Comprueba que el sistema rechace la contraseña incorrecta.
+r = iniciarSesionCliente("no.existe", "clave123"); mostrar(r); // Intenta ingresar con un usuario que no existe.
+comprobar("Usuario inexistente: rechazado", !r.exito); // Verifica que no se permita ingresar con una cuenta inexistente.
+r = iniciarSesionCliente("", ""); mostrar(r); // Intenta ingresar dejando los campos sin datos válidos.
+comprobar("campos vacíos: rechazados", !r.exito); // Comprueba que los campos vacíos sean rechazados.
 r = iniciarSesionAdministrador("admin", "mala"); mostrar(r); // Intenta ingresar como administrador con una contraseña incorrecta.
 comprobar("clave de administrador incorrecta: rechazada", !r.exito); // Verifica que el administrador no pueda ingresar con una clave incorrecta.
 comprobar("ninguna sesión quedó abierta", sesion.rol === null && sesion.cuentaId === null); // Comprueba que no haya quedado ninguna sesión iniciada.
 
 // ---------------------------------------------------------------
 // PRUEBA 3: verifica que una cuenta inactiva no pueda iniciar sesión.
-titulo("3. Acceso rechazado a una cuenta inactiva"); // Muestra el título de la tercera prueba.
+titulo("3. Acceso rechazado a un cliente con cuenta inactiva"); // Muestra el título de la tercera prueba.
 empezarDeCero(); // Restablece las cuentas de prueba.
-r = iniciarSesionCliente(3, "1111"); mostrar(r); // Intenta ingresar a la cuenta 3 utilizando su PIN correcto.
-comprobar("la cuenta inactiva no puede entrar (aunque el PIN sea correcto)", !r.exito); // Comprueba que el sistema rechace el acceso porque la cuenta está inactiva.
+r = iniciarSesionCliente("marta.prueba", "clave789"); mostrar(r); // Intenta ingresar a la cuenta 3 utilizando sus credenciales correctas.
+comprobar("la cuenta inactiva no puede entrar (aunque las credenciales sean correctas)", !r.exito); // Comprueba que el sistema rechace el acceso porque la cuenta está inactiva.
 comprobar("no se abrió sesión", sesion.rol === null); // Verifica que no se haya iniciado ninguna sesión.
 
 // ---------------------------------------------------------------
 // PRUEBA 4: comprueba que un depósito válido aumente el saldo.
 titulo("4. Depósito válido"); // Muestra el título de la cuarta prueba.
 empezarDeCero(); // Reinicia las cuentas para comenzar con los saldos originales.
-iniciarSesionCliente(1, "1234"); // Inicia sesión con el cliente de la cuenta 1.
+iniciarSesionCliente("ana.prueba", "clave123"); // Inicia sesión con el cliente de la cuenta 1.
 r = depositar(1, 250.5); mostrar(r); // Realiza un depósito de 250.5 en la cuenta 1 y muestra el resultado.
 comprobar("el depósito es aceptado", r.exito); // Comprueba que el depósito haya sido aceptado.
 comprobar("el saldo pasa de 1000 a 1250.5", saldoDe(1) === 1250.5); // Verifica que el saldo aumente correctamente.
@@ -184,7 +184,7 @@ comprobar("el cliente NO ve el historial general", obtenerTodosLosMovimientos().
 // PRUEBA 10: comprueba que las operaciones rechazadas no afecten los datos.
 titulo("10. Una operación rechazada no modifica saldo ni historial"); // Muestra el título de la décima prueba.
 empezarDeCero(); // Reinicia las cuentas y los movimientos antes de comenzar.
-iniciarSesionCliente(1, "1234"); // Inicia sesión con el cliente de la cuenta 1.
+iniciarSesionCliente("ana.prueba", "clave123"); // Inicia sesión con el cliente de la cuenta 1.
 depositar(1, 100); // Realiza un depósito válido para preparar la prueba.
 const saldoAntes10 = saldoDe(1); // Guarda el saldo de la cuenta 1 antes de los intentos rechazados.
 const saldoOtra = saldoDe(2); // Guarda el saldo de la cuenta 2 para comprobar que tampoco cambie.
@@ -207,7 +207,7 @@ comprobar("el historial sigue con la misma cantidad de movimientos", movimientos
 // PRUEBA EXTRA A: comprueba el retiro del saldo exacto y el comportamiento de una cuenta inactiva.
 titulo("EXTRA A. Retiro del saldo exacto y cuenta inactiva"); // Muestra el título de la primera prueba adicional.
 empezarDeCero(); // Reinicia los datos de las cuentas.
-iniciarSesionCliente(2, "4321"); // Inicia sesión con el cliente de la cuenta 2.
+iniciarSesionCliente("luis.prueba", "clave456"); // Inicia sesión con el cliente de la cuenta 2.
 r = retirar(2, 50); mostrar(r); // Retira los 50 que tiene disponibles la cuenta y muestra el resultado.
 comprobar("retirar exactamente el saldo es válido y deja la cuenta en 0", r.exito && saldoDe(2) === 0); // Comprueba que se pueda retirar todo el saldo y que la cuenta quede en cero.
 r = retirar(2, 0.01); // Intenta retirar una cantidad cuando la cuenta ya no tiene saldo.
@@ -220,7 +220,7 @@ comprobar("una cuenta que pasa a inactiva rechaza depósitos", !r.exito); // Com
 // PRUEBA EXTRA B: comprueba que se pueda cerrar una sesión correctamente.
 titulo("EXTRA B. Cerrar sesión"); // Muestra el título de la segunda prueba adicional.
 empezarDeCero(); // Reinicia las cuentas y los datos de la sesión.
-iniciarSesionCliente(1, "1234"); // Inicia sesión con el cliente de la cuenta 1.
+iniciarSesionCliente("ana.prueba", "clave123"); // Inicia sesión con el cliente de la cuenta 1.
 cerrarSesion(); // Ejecuta la función para cerrar la sesión del cliente.
 comprobar("la sesión queda vacía", sesion.rol === null && sesion.cuentaId === null); // Comprueba que los datos de la sesión hayan quedado vacíos.
 comprobar("sin sesión no se puede consultar la cuenta", consultarMiCuenta() === undefined); // Verifica que no se pueda consultar la cuenta cuando no hay una sesión abierta.
@@ -231,12 +231,12 @@ comprobar("sin sesión no se puede depositar", !r.exito && saldoDe(1) === 1000);
 // PRUEBA EXTRA C: verifica que un cliente no pueda realizar acciones administrativas.
 titulo("EXTRA C. Un cliente no puede usar funciones de administrador"); // Muestra el título de la tercera prueba adicional.
 empezarDeCero(); // Reinicia los datos antes de comenzar.
-iniciarSesionCliente(1, "1234"); // Inicia sesión como cliente de la cuenta 1.
-r = registrarCuenta("Intrusa Prueba", "0000", 10, "activa"); mostrar(r); // Intenta registrar una cuenta nueva desde una sesión de cliente.
+iniciarSesionCliente("ana.prueba", "clave123"); // Inicia sesión como cliente de la cuenta 1.
+r = registrarCuenta("Intrusa Prueba", "intrusa.prueba", "clave000", 10, "activa"); mostrar(r); // Intenta registrar una cuenta nueva desde una sesión de cliente.
 comprobar("no puede registrar cuentas", !r.exito && cuentas.length === 3); // Comprueba que el registro sea rechazado y que sigan existiendo solamente tres cuentas.
 r = cambiarEstadoCuenta(2, "inactiva"); mostrar(r); // Intenta cambiar el estado de la cuenta 2 desde una sesión de cliente.
 comprobar("no puede cambiar el estado de otra cuenta", !r.exito && buscarCuentaPorId(2)?.estado === "activa"); // Verifica que el cliente no pueda modificar el estado de otra cuenta.
-r = modificarCuenta(2, "Nombre Cambiado", ""); mostrar(r); // Intenta cambiar los datos de la cuenta 2 desde una sesión de cliente.
+r = modificarCuenta(2, "Nombre Cambiado", "cambio.usuario", ""); mostrar(r); // Intenta cambiar los datos de la cuenta 2 desde una sesión de cliente.
 comprobar("no puede modificar datos de otra cuenta", !r.exito && buscarCuentaPorId(2)?.titular === "Luis Prueba"); // Comprueba que los datos originales del titular no hayan cambiado.
 
 // ---------------------------------------------------------------
@@ -246,14 +246,16 @@ empezarDeCero(); // Reinicia las cuentas y los movimientos.
 r = iniciarSesionAdministrador("admin", "admin123"); mostrar(r); // Inicia sesión con los datos del administrador y muestra el resultado.
 comprobar("el administrador ingresa", r.exito && sesion.rol === "administrador"); // Comprueba que el administrador haya ingresado correctamente.
 comprobar("ve las 3 cuentas", obtenerCuentas().length === 3); // Verifica que el administrador pueda consultar las tres cuentas existentes.
-r = registrarCuenta("Nora Nueva", "5555", 75.25, "activa"); mostrar(r); // Registra una nueva cuenta con sus datos y saldo inicial.
+r = registrarCuenta("Nora Nueva", "nora.nueva", "clave555", 75.25, "activa"); mostrar(r); // Registra una nueva cuenta con sus datos y saldo inicial.
 comprobar("registra una cuenta con ID 4", r.exito && buscarCuentaPorId(4)?.titular === "Nora Nueva" && saldoDe(4) === 75.25); // Comprueba que la nueva cuenta tenga el ID, titular y saldo esperados.
-r = registrarCuenta("Pin Malo", "12", 10, "activa"); mostrar(r); // Intenta registrar una cuenta utilizando un PIN de menos de cuatro dígitos.
-comprobar("rechaza un PIN de menos de 4 dígitos", !r.exito && cuentas.length === 4); // Verifica que el sistema rechace ese PIN y no agregue otra cuenta.
-r = registrarCuenta("Saldo Malo", "1212", -3, "activa"); mostrar(r); // Intenta registrar una cuenta con un saldo inicial negativo.
+r = registrarCuenta("Clave Mala", "clave.mala", "123", 10, "activa"); mostrar(r); // Intenta registrar una cuenta utilizando una contraseña demasiado corta.
+comprobar("rechaza una contraseña de menos de 6 caracteres", !r.exito && cuentas.length === 4); // Verifica que el sistema rechace la contraseña corta y no agregue otra cuenta.
+r = registrarCuenta("Usuario Repetido", "ana.prueba", "clave999", 10, "activa"); mostrar(r); // Intenta registrar un usuario que ya pertenece a otra cuenta.
+comprobar("rechaza nombres de usuario repetidos", !r.exito && cuentas.length === 4); // Comprueba que cada cuenta tenga un usuario único.
+r = registrarCuenta("Saldo Malo", "saldo.malo", "clave1212", -3, "activa"); mostrar(r); // Intenta registrar una cuenta con un saldo inicial negativo.
 comprobar("rechaza un saldo inicial negativo", !r.exito && cuentas.length === 4); // Comprueba que el saldo negativo sea rechazado y que la cantidad de cuentas no cambie.
-r = modificarCuenta(4, "Nora Modificada", "7777"); mostrar(r); // Modifica el nombre y el PIN de la cuenta 4.
-comprobar("modifica titular y PIN", r.exito && buscarCuentaPorId(4)?.pin === "7777" && buscarCuentaPorId(4)?.titular === "Nora Modificada"); // Verifica que el titular y el PIN hayan sido actualizados correctamente.
+r = modificarCuenta(4, "Nora Modificada", "nora.actualizada", "clave777"); mostrar(r); // Modifica el nombre, usuario y contraseña de la cuenta 4.
+comprobar("modifica titular, usuario y contraseña", r.exito && buscarCuentaPorId(4)?.contrasena === "clave777" && buscarCuentaPorId(4)?.usuario === "nora.actualizada" && buscarCuentaPorId(4)?.titular === "Nora Modificada"); // Verifica que el titular, usuario y contraseña hayan sido actualizados correctamente.
 r = cambiarEstadoCuenta(1, "inactiva"); mostrar(r); // Cambia el estado de la cuenta 1 a inactiva.
 comprobar("cambia el estado de la cuenta 1 a inactiva", r.exito && buscarCuentaPorId(1)?.estado === "inactiva"); // Comprueba que el nuevo estado de la cuenta sea inactiva.
 comprobar("buscar 'prueba' encuentra 3 cuentas (sin importar mayúsculas)", buscarCuentas(obtenerCuentas(), "PRUEBA").length === 3); // Verifica que la búsqueda encuentre tres cuentas aunque el texto esté en mayúsculas.
@@ -261,9 +263,9 @@ comprobar("buscar por ID '2' encuentra a Luis", buscarCuentas(obtenerCuentas(), 
 r = depositar(2, 10); mostrar(r); // Intenta realizar un depósito mientras la sesión está iniciada como administrador.
 comprobar("el administrador NO deposita ni retira (eso es de los clientes)", !r.exito); // Verifica que el administrador no pueda realizar operaciones propias de los clientes.
 cerrarSesion(); // Cierra la sesión del administrador.
-r = iniciarSesionCliente(1, "1234"); mostrar(r); // Intenta iniciar sesión como cliente en la cuenta 1, que ahora está inactiva.
+r = iniciarSesionCliente("ana.prueba", "clave123"); mostrar(r); // Intenta iniciar sesión como cliente en la cuenta 1, que ahora está inactiva.
 comprobar("la cuenta 1, ya inactiva, no puede ingresar", !r.exito); // Comprueba que la cuenta inactiva no pueda iniciar sesión.
-iniciarSesionCliente(2, "4321"); // Inicia sesión como cliente de la cuenta 2.
+iniciarSesionCliente("luis.prueba", "clave456"); // Inicia sesión como cliente de la cuenta 2.
 depositar(2, 20); // Realiza un depósito válido de 20 en la cuenta 2.
 cerrarSesion(); // Cierra la sesión del cliente.
 iniciarSesionAdministrador("admin", "admin123"); // Vuelve a iniciar sesión como administrador.

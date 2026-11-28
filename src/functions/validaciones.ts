@@ -66,14 +66,23 @@ export function validarSaldoInicial(saldo: number): ResultadoOperacion {
   return { exito: true, mensaje: "Saldo inicial válido." };
 }
 
-// El PIN debe tener exactamente 4 dígitos.
-export function validarPin(pin: string): ResultadoOperacion {
-  // Limpia espacios externos y comprueba que sean exactamente 4 dígitos numéricos
-  if (!/^\d{4}$/.test(pin.trim())) {
-    return { exito: false, mensaje: "El PIN debe tener exactamente 4 dígitos." };
+// Valida que el nombre de usuario tenga al menos 4 caracteres.
+export function validarUsuario(usuario: string): ResultadoOperacion {
+  if (usuario.trim().length < 4) {
+    return { exito: false, mensaje: "El usuario debe tener al menos 4 caracteres." };
   }
-  // Indica que el PIN cumple con el formato requerido
-  return { exito: true, mensaje: "PIN válido." };
+  if (!/^[a-zA-Z0-9._-]+$/.test(usuario.trim())) {
+    return { exito: false, mensaje: "El usuario solo puede contener letras, números, punto, guion o guion bajo." };
+  }
+  return { exito: true, mensaje: "Usuario válido." };
+}
+
+// Valida que la contraseña tenga al menos 6 caracteres.
+export function validarContrasena(contrasena: string): ResultadoOperacion {
+  if (contrasena.trim().length < 6) {
+    return { exito: false, mensaje: "La contraseña debe tener al menos 6 caracteres." };
+  }
+  return { exito: true, mensaje: "Contraseña válida." };
 }
 
 // Valida que el nombre del titular tenga al menos 3 caracteres útiles
@@ -91,7 +100,7 @@ export function validarTitular(titular: string): ResultadoOperacion {
 export function validarOperacion(cuentaId: number, monto: number): ValidacionOperacion {
   // 1. Solo un cliente con sesión puede operar, y únicamente en su propia cuenta
   if (!esCliente() || !puedeAccederACuenta(cuentaId)) {
-    return { exito: false, mensaje: "No tiene permiso para operar en esta cuenta. Inicie sesión con su ID y PIN.", cuenta: null };
+    return { exito: false, mensaje: "No tiene permiso para operar en esta cuenta. Inicie sesión con su usuario y contraseña.", cuenta: null };
   }
 
   // 2. La cuenta debe existir y estar activa
