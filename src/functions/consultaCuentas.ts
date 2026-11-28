@@ -1,7 +1,11 @@
 // ===== Consulta de cuentas ==
+// Importa los tipos de datos necesarios para las funciones de consulta.
 import { Cuenta } from "../types/tipos.js";
+// Importa el arreglo donde se guardan todas las cuentas y la información de la sesión.
 import { cuentas, sesion } from "../services/estado.js";
+// Importa las funciones que verifican los permisos de acceso a cuentas.
 import { esAdministrador, puedeAccederACuenta } from "./permisos.js";
+
 
 // Búsqueda interna por ID (no revisa permisos: la usan el acceso y las operaciones).
 // Devuelve la cuenta encontrada o undefined si no existe un ID igual.

@@ -1,6 +1,10 @@
 // =========================================================
-// ===== Interfaces y tipos principales del sistema ========
-// =========================================================
+// ===== Interfaces y tipos principales del sistema ===
+
+//Este ts contiene las definiciones de tipos e interfaces que se utilizan en todo el proyecto,
+// incluyendo las cuentas, movimientos, sesión y resultados de operaciones.
+// Se importan en los demás módulos para garantizar consistencia y tipado fuerte.
+
 
 // Define los estados operativos permitidos para una cuenta bancaria
 export type EstadoCuenta = "activa" | "inactiva";
