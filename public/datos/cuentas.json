@@ -1,9 +1,10 @@
+
 [
   {
     "id": 1,
     "titular": "Ana Martínez",
     "usuario": "ana.martinez",
-    "contrasena": "cliente001",
+    "contrasena": "Luna#4821",
     "estado": "activa",
     "saldo": 1500.5
   },
@@ -11,7 +12,7 @@
     "id": 2,
     "titular": "Carlos Hernández",
     "usuario": "carlos.hernandez",
-    "contrasena": "cliente002",
+    "contrasena": "Cafe$7392",
     "estado": "activa",
     "saldo": 320.0
   },
@@ -19,7 +20,7 @@
     "id": 3,
     "titular": "María López",
     "usuario": "maria.lopez",
-    "contrasena": "cliente003",
+    "contrasena": "Flor@8256",
     "estado": "inactiva",
     "saldo": 2750.75
   },
@@ -27,7 +28,7 @@
     "id": 4,
     "titular": "José Ramírez",
     "usuario": "jose.ramirez",
-    "contrasena": "cliente004",
+    "contrasena": "Sol#1947",
     "estado": "activa",
     "saldo": 50.0
   },
@@ -35,7 +36,7 @@
     "id": 5,
     "titular": "Lucía Fuentes",
     "usuario": "lucia.fuentes",
-    "contrasena": "cliente005",
+    "contrasena": "Nube*6382",
     "estado": "inactiva",
     "saldo": 980.0
   },
@@ -43,7 +44,7 @@
     "id": 6,
     "titular": "Pedro Alvarado",
     "usuario": "pedro.alvarado",
-    "contrasena": "cliente006",
+    "contrasena": "Rio$5274",
     "estado": "activa",
     "saldo": 12000.0
   },
@@ -51,7 +52,7 @@
     "id": 7,
     "titular": "Sofía Menjívar",
     "usuario": "sofia.menjivar",
-    "contrasena": "cliente007",
+    "contrasena": "Rosa@9361",
     "estado": "activa",
     "saldo": 845.3
   },
@@ -59,7 +60,7 @@
     "id": 8,
     "titular": "Luis Alberto Portillo",
     "usuario": "luis.alberto",
-    "contrasena": "cliente008",
+    "contrasena": "Trueno#4185",
     "estado": "activa",
     "saldo": 2210.0
   },
@@ -67,7 +68,7 @@
     "id": 9,
     "titular": "Karla Guevara",
     "usuario": "karla.guevara",
-    "contrasena": "cliente009",
+    "contrasena": "Menta*7529",
     "estado": "inactiva",
     "saldo": 75.25
   },
@@ -75,7 +76,7 @@
     "id": 10,
     "titular": "Walter Cáceres",
     "usuario": "walter.caceres",
-    "contrasena": "cliente010",
+    "contrasena": "Fenix$2846",
     "estado": "activa",
     "saldo": 5400.9
   },
@@ -83,7 +84,7 @@
     "id": 11,
     "titular": "Daniela Rivas",
     "usuario": "daniela.rivas",
-    "contrasena": "cliente011",
+    "contrasena": "Estrella@6193",
     "estado": "activa",
     "saldo": 1320.1
   },
@@ -91,7 +92,7 @@
     "id": 12,
     "titular": "Mauricio Flores",
     "usuario": "mauricio.flores",
-    "contrasena": "cliente012",
+    "contrasena": "Bosque#5738",
     "estado": "inactiva",
     "saldo": 430.0
   },
@@ -99,7 +100,7 @@
     "id": 13,
     "titular": "Gabriela Orellana",
     "usuario": "gabriela.orellana",
-    "contrasena": "cliente013",
+    "contrasena": "Perla*8264",
     "estado": "activa",
     "saldo": 9800.0
   },
@@ -107,7 +108,7 @@
     "id": 14,
     "titular": "Roberto Chicas",
     "usuario": "roberto.chicas",
-    "contrasena": "cliente014",
+    "contrasena": "Rayo$3917",
     "estado": "activa",
     "saldo": 615.75
   },
@@ -115,7 +116,7 @@
     "id": 15,
     "titular": "Fátima Benítez",
     "usuario": "fatima.benitez",
-    "contrasena": "cliente015",
+    "contrasena": "Dalia@6472",
     "estado": "inactiva",
     "saldo": 3300.4
   },
@@ -123,7 +124,7 @@
     "id": 16,
     "titular": "Ernesto Villalta",
     "usuario": "ernesto.villalta",
-    "contrasena": "cliente016",
+    "contrasena": "Monte#9253",
     "estado": "activa",
     "saldo": 150.0
   },
@@ -131,7 +132,7 @@
     "id": 17,
     "titular": "Yesenia Amaya",
     "usuario": "yesenia.amaya",
-    "contrasena": "cliente017",
+    "contrasena": "Cielo*4816",
     "estado": "activa",
     "saldo": 2875.6
   },
@@ -139,7 +140,7 @@
     "id": 18,
     "titular": "Oscar Majano",
     "usuario": "oscar.majano",
-    "contrasena": "cliente018",
+    "contrasena": "Roca$7351",
     "estado": "inactiva",
     "saldo": 18.9
   },
@@ -147,7 +148,7 @@
     "id": 19,
     "titular": "Claudia Escobar",
     "usuario": "claudia.escobar",
-    "contrasena": "cliente019",
+    "contrasena": "Mariposa@5832",
     "estado": "activa",
     "saldo": 7420.0
   },
@@ -155,7 +156,7 @@
     "id": 20,
     "titular": "Rafael Zelaya",
     "usuario": "rafael.zelaya",
-    "contrasena": "cliente020",
+    "contrasena": "Oceano#2947",
     "estado": "activa",
     "saldo": 1099.99
   },
@@ -163,7 +164,7 @@
     "id": 21,
     "titular": "Verónica Argueta",
     "usuario": "veronica.argueta",
-    "contrasena": "cliente021",
+    "contrasena": "Violeta*6185",
     "estado": "inactiva",
     "saldo": 560.0
   },
@@ -171,7 +172,7 @@
     "id": 22,
     "titular": "Héctor Mejía",
     "usuario": "hector.mejia",
-    "contrasena": "cliente022",
+    "contrasena": "Cometa$8273",
     "estado": "activa",
     "saldo": 4350.25
   },
@@ -179,7 +180,7 @@
     "id": 23,
     "titular": "Alejandra Quintanilla",
     "usuario": "alejandra.quintanilla",
-    "contrasena": "cliente023",
+    "contrasena": "Aurora@3964",
     "estado": "activa",
     "saldo": 260.4
   },
@@ -187,7 +188,7 @@
     "id": 24,
     "titular": "Joaquín Sandoval",
     "usuario": "joaquin.sandoval",
-    "contrasena": "cliente024",
+    "contrasena": "Volcan#7519",
     "estado": "inactiva",
     "saldo": 8120.0
   },
@@ -195,7 +196,7 @@
     "id": 25,
     "titular": "Marcela Navarrete",
     "usuario": "marcela.navarrete",
-    "contrasena": "cliente025",
+    "contrasena": "Cereza*4286",
     "estado": "activa",
     "saldo": 1740.0
   },
@@ -203,7 +204,7 @@
     "id": 26,
     "titular": "Douglas Rodríguez",
     "usuario": "douglas.rodriguez",
-    "contrasena": "cliente026",
+    "contrasena": "Titan$6931",
     "estado": "activa",
     "saldo": 35.5
   },
@@ -211,7 +212,7 @@
     "id": 27,
     "titular": "Patricia Cruz",
     "usuario": "patricia.cruz",
-    "contrasena": "cliente027",
+    "contrasena": "Jazmin@5728",
     "estado": "activa",
     "saldo": 6205.8
   },
@@ -219,7 +220,7 @@
     "id": 28,
     "titular": "Néstor Henríquez",
     "usuario": "nestor.henriquez",
-    "contrasena": "cliente028",
+    "contrasena": "Aguila#8462",
     "estado": "inactiva",
     "saldo": 990.99
   },
@@ -227,7 +228,7 @@
     "id": 29,
     "titular": "Brenda Carranza",
     "usuario": "brenda.carranza",
-    "contrasena": "cliente029",
+    "contrasena": "Canela*3157",
     "estado": "activa",
     "saldo": 2480.0
   },
@@ -235,7 +236,7 @@
     "id": 30,
     "titular": "Iván Molina",
     "usuario": "ivan.molina",
-    "contrasena": "cliente030",
+    "contrasena": "Pixel$9246",
     "estado": "activa",
     "saldo": 705.15
   }

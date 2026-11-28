@@ -71,10 +71,10 @@
                     <article class="tarjeta-formulario">
                       <h3>Acceso de cliente</h3>
                       <form id="form-acceso-cliente" novalidate>
-                        <label for="acceso-id">ID de cuenta</label>
-                        <input type="text" id="acceso-id" inputmode="numeric" autocomplete="off">
-                        <label for="acceso-pin">PIN de 4 dígitos</label>
-                        <input type="password" id="acceso-pin" inputmode="numeric" maxlength="4" autocomplete="off">
+                        <label for="acceso-usuario-cliente">Usuario</label>
+                        <input type="text" id="acceso-usuario-cliente" autocomplete="username">
+                        <label for="acceso-contrasena-cliente">Contraseña</label>
+                        <input type="password" id="acceso-contrasena-cliente" autocomplete="current-password">
                         <button type="submit" class="btn-ingresar w-100">Ingresar</button>
                       </form>
                     </article>
@@ -85,8 +85,8 @@
                       <form id="form-acceso-admin" novalidate>
                         <label for="acceso-usuario">Usuario</label>
                         <input type="text" id="acceso-usuario" autocomplete="off">
-                        <label for="acceso-clave">Clave</label>
-                        <input type="password" id="acceso-clave" autocomplete="off">
+                        <label for="acceso-clave">Contraseña</label>
+                        <input type="password" id="acceso-clave" autocomplete="current-password">
                         <button type="submit" class="btn-ingresar w-100">Ingresar como administrador</button>
                       </form>
                     </article>
@@ -95,9 +95,9 @@
                 <aside class="nota">
                   <h3>Datos de prueba</h3>
                   <ul>
-                    <li>Cliente activo: ID <strong>1</strong>, PIN <strong>1234</strong> (Ana Martínez).</li>
-                    <li>Cliente inactivo: ID <strong>3</strong>, PIN <strong>7539</strong> (María López). El acceso será rechazado.</li>
-                    <li>Administrador: usuario <strong>admin</strong>, clave <strong>admin123</strong>.</li>
+                    <li>Cliente activo: usuario <strong>ana.martinez</strong>, contraseña <strong>cliente001</strong> (Ana Martínez).</li>
+                    <li>Cliente inactivo: usuario <strong>maria.lopez</strong>, contraseña <strong>cliente003</strong>. El acceso será rechazado.</li>
+                    <li>Administrador: usuario <strong>admin</strong>, contraseña <strong>admin123</strong>.</li>
                   </ul>
                   <p>Más que un banco, somos el comienzo de nuevas experiencias, conocimientos y oportunidades para crecer.</p>
                 </aside>
@@ -275,8 +275,12 @@
                 <input type="text" id="cuenta-titular" autocomplete="off">
               </div>
               <div class="col-md-6">
-                <label for="cuenta-pin" class="mt-0">PIN de 4 dígitos</label>
-                <input type="text" id="cuenta-pin" inputmode="numeric" maxlength="4" autocomplete="off">
+                <label for="cuenta-usuario" class="mt-0">Nombre de usuario</label>
+                <input type="text" id="cuenta-usuario" autocomplete="off">
+              </div>
+              <div class="col-md-6">
+                <label for="cuenta-contrasena" class="mt-0">Contraseña</label>
+                <input type="password" id="cuenta-contrasena" autocomplete="new-password">
               </div>
               <div class="col-md-6">
                 <label for="cuenta-saldo" class="mt-0">Saldo inicial (USD)</label>
@@ -345,3 +349,4 @@
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
+
