@@ -1,4 +1,8 @@
 // ===== Navegación entre secciones (sin recargar la página) =====
+
+// Este módulo contiene las funciones que permiten mostrar y ocultar las diferentes secciones 
+// de la aplicación sin recargar la página, 
+// así como configurar los eventos que permiten navegar entre ellas.
 import { el } from "./utilidades.js"; // Importa la función que permite buscar elementos del HTML por su id.
 
 // Muestra solo la sección indicada y marca su botón en el menú.
